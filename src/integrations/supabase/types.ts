@@ -18,21 +18,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role: string
           user_id?: string
         }
         Update: {
           created_at?: string
           id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
           user_id?: string
         }
@@ -46,6 +47,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -69,6 +71,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -101,6 +104,7 @@ export type Database = {
           user_id: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_date: string
@@ -146,6 +150,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           color?: string
@@ -187,6 +192,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           reward_key: string
@@ -208,6 +214,7 @@ export type Database = {
           price: number
           sort: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           kind: string
@@ -225,21 +232,22 @@ export type Database = {
       village_designs: {
         Row: {
           created_at: string
-          design: Json
+          design: NonNullable<Json>
           id: string
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          design?: Json
+          design?: NonNullable<Json>
           id?: string
           name: string
           user_id?: string
         }
         Update: {
           created_at?: string
-          design?: Json
+          design?: NonNullable<Json>
           id?: string
           name?: string
           user_id?: string
@@ -250,17 +258,18 @@ export type Database = {
         Row: {
           created_at: string
           decorations: string[]
-          design: Json
+          design: NonNullable<Json>
           id: string
           kind: string
           user_id: string
           x: number
           y: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decorations?: string[]
-          design?: Json
+          design?: NonNullable<Json>
           id?: string
           kind: string
           user_id?: string
@@ -270,7 +279,7 @@ export type Database = {
         Update: {
           created_at?: string
           decorations?: string[]
-          design?: Json
+          design?: NonNullable<Json>
           id?: string
           kind?: string
           user_id?: string
@@ -292,7 +301,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      coin_balance: { Args: never; Returns: number }
+      coin_balance: { Args: Record<PropertyKey, never>; Returns: number }
       coin_value: { Args: { _key: string }; Returns: number }
       village_buy: {
         Args: { _design?: Json; _kind: string; _x: number; _y: number }
