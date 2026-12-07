@@ -24,7 +24,7 @@ export const coachMessagesQueryOptions = queryOptions({
 export async function saveAssistantMessage(parts: UIMessage["parts"]) {
   const { error } = await supabase
     .from("coach_messages")
-    .insert({ role: "assistant", parts: parts as unknown as Json });
+    .insert({ role: "assistant", parts: parts as unknown as NonNullable<Json> });
   if (error) throw error;
 }
 

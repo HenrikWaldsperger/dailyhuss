@@ -36,6 +36,13 @@
       "when": 1795433347211,
       "tag": "0004_tighten_village_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796641549870,
+      "tag": "0005_friends_and_private_leaderboards",
+      "breakpoints": true
     }
   ]
 }

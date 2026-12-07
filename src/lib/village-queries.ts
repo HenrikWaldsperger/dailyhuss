@@ -108,11 +108,11 @@ export function useVillageActions() {
     if (error) throw error;
   });
   const paint = useVillageMutation(async (a: { item: string; design: HouseDesign }) => {
-    const { error } = await supabase.from("village_items").update({ design: a.design as unknown as Json }).eq("id", a.item);
+    const { error } = await supabase.from("village_items").update({ design: a.design as unknown as NonNullable<Json> }).eq("id", a.item);
     if (error) throw error;
   });
   const saveDesign = useVillageMutation(async (a: { name: string; design: HouseDesign }) => {
-    const { error } = await supabase.from("village_designs").insert({ name: a.name, design: a.design as unknown as Json });
+    const { error } = await supabase.from("village_designs").insert({ name: a.name, design: a.design as unknown as NonNullable<Json> });
     if (error) throw error;
   });
   const deleteDesign = useVillageMutation(async (id: string) => {

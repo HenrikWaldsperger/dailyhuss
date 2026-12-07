@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarCheck, House, LogOut, MessageCircle, Trophy } from "lucide-react";
+import { CalendarCheck, House, LogOut, MessageCircle, Trophy, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { LevelPill } from "@/components/rewards/LevelPill";
@@ -21,6 +21,7 @@ const NAV = [
   { to: "/heute", label: "Heute", icon: CalendarCheck },
   { to: "/erfolge", label: "Erfolge", icon: Trophy },
   { to: "/dorf", label: "Dorf", icon: House },
+  { to: "/freunde", label: "Freunde", icon: Users },
   { to: "/coach", label: "Coach", icon: MessageCircle },
 ] as const;
 
@@ -67,7 +68,7 @@ function AuthenticatedLayout() {
           </div>
         </div>
       </header>
-      <nav className="sticky bottom-0 z-30 order-last grid grid-cols-4 border-t bg-background/95 backdrop-blur md:hidden" aria-label="Navigation">
+      <nav className="sticky bottom-0 z-30 order-last grid grid-cols-5 border-t bg-background/95 backdrop-blur md:hidden" aria-label="Navigation">
         {NAV.map((n) => (
           <Link
             key={n.to}

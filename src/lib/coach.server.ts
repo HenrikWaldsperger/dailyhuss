@@ -88,7 +88,7 @@ export async function handleCoach(request: Request): Promise<Response> {
 
   const { error: saveUserError } = await supabase
     .from("coach_messages")
-    .insert({ user_id: userId, role: "user", parts: last.parts as unknown as Json });
+    .insert({ user_id: userId, role: "user", parts: last.parts as unknown as NonNullable<Json> });
   if (saveUserError) {
     console.error("coach: saving user message failed", saveUserError);
     return json(500, "Deine Nachricht konnte nicht gespeichert werden.");
@@ -152,7 +152,7 @@ export async function handleCoach(request: Request): Promise<Response> {
         if (isAborted || !responseMessage.parts?.length) return;
         const { error } = await supabase
           .from("coach_messages")
-          .insert({ user_id: userId, role: "assistant", parts: responseMessage.parts as unknown as Json });
+          .insert({ user_id: userId, role: "assistant", parts: responseMessage.parts as unknown as NonNullable<Json> });
         if (error) console.error("coach: saving assistant message failed", error);
       },
     }),

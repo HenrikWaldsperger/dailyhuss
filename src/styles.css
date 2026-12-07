@@ -137,6 +137,9 @@
   --stone: oklch(0.74 0.02 80);
   --glass: oklch(0.88 0.05 220);
   --glow: oklch(0.9 0.14 95);
+  --village-sky: oklch(0.92 0.04 220);
+  --village-hill: oklch(0.78 0.07 156);
+  --village-riverbank: oklch(0.86 0.055 115);
 
   --chart-1: var(--habit-lagoon);
   --chart-2: var(--habit-coral);
@@ -216,3 +219,18 @@
 @utility animate-drift {
   animation: drift 2.4s ease-out infinite;
 }
+
+.village-landscape { background: var(--grass); border-radius: 8px; overflow-x: auto; align-self: start; }
+.village-label { background: color-mix(in oklch, var(--card) 85%, transparent); border-radius: 6px; padding: 8px 10px; }
+.village-spot { position: absolute; width: 10.5%; height: 15%; padding: 0; background: transparent; border-radius: 0; transform: translate(-50%, -50%); transition: filter 180ms; }
+.village-spot:hover { background: transparent; }
+.village-spot .village-object { width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 4px 2px color-mix(in oklch, var(--foreground) 16%, transparent)); transition: transform 180ms; }
+.village-spot:hover .village-object { transform: translateY(-4px); }
+.village-plot { position: absolute; bottom: 3%; left: 5%; width: 90%; height: 27%; border-radius: 50%; }
+.show-plot .village-plot { border: 1.5px dashed var(--leaf-dark); background: color-mix(in oklch, var(--path) 45%, transparent); }
+.is-selected .village-plot { border: 2px solid var(--accent); background: color-mix(in oklch, var(--accent) 20%, transparent); }
+.village-spot .village-plus { position: absolute; bottom: 8%; width: 15px; height: 15px; color: var(--leaf-dark); }
+.hidden-plot { visibility: hidden; }
+.village-pin { position: absolute; top: -10%; background: var(--card); color: var(--foreground); font-size: 11px; border-radius: 4px; padding: 3px 6px; box-shadow: var(--shadow-paper-value); }
+.village-spot.is-selected { z-index: 10; }
+@media (prefers-reduced-motion: reduce) { .village-spot, .village-spot .village-object { transition: none; } .animate-spin-slow, .animate-drift { animation: none; } }

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DesignEditor } from "@/components/village/DesignEditor";
 import { DecorationArt, House, VillageItemArt } from "@/components/village/VillageArt";
-import { cn } from "@/lib/utils";
+import { VillageLandscape } from "@/components/village/VillageLandscape";
 import {
   GRID_COLS,
   GRID_ROWS,
@@ -137,58 +137,7 @@ function VillagePage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
-        <section
-          className="relative overflow-hidden rounded-3xl border p-3 shadow-paper sm:p-4"
-          style={{ background: "linear-gradient(180deg, var(--grass) 0%, var(--grass-dark) 100%)" }}
-          aria-label="Dorfkarte"
-        >
-          {moving && (
-            <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between rounded-2xl bg-card/95 px-3 py-2 text-sm shadow-paper">
-              <span className="flex items-center gap-2 font-medium">
-                <Move className="h-4 w-4" /> Wähle einen freien Platz
-              </span>
-              <Button size="sm" variant="ghost" onClick={() => setMoving(null)}>
-                Abbrechen
-              </Button>
-            </div>
-          )}
-          <div className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${GRID_COLS}, minmax(0, 1fr))` }}>
-            {Array.from({ length: GRID_ROWS * GRID_COLS }, (_, i) => {
-              const x = i % GRID_COLS;
-              const y = Math.floor(i / GRID_COLS);
-              const item = at(x, y);
-              const cat = item ? byKind.get(item.kind) : undefined;
-              const isSel = (sel?.type === "tile" && sel.x === x && sel.y === y) || (sel?.type === "item" && item?.id === sel.id);
-              const showDraft = item && draft && sel?.type === "item" && sel.id === item.id;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => clickTile(x, y)}
-                  aria-label={item ? (ITEM_INFO[item.kind]?.name ?? item.kind) : `Freier Bauplatz ${x + 1}/${y + 1}`}
-                  className={cn(
-                    "group relative aspect-square rounded-2xl transition-all",
-                    item ? "bg-transparent hover:bg-background/15" : "border-2 border-dashed border-background/50 bg-background/10 hover:bg-background/25",
-                    isSel && "bg-background/30 ring-2 ring-accent",
-                    moving && !item && "animate-pulse border-background",
-                  )}
-                >
-                  {item && cat ? (
-                    <VillageItemArt
-                      kind={item.kind}
-                      category={cat.category}
-                      design={showDraft ? draft : item.design}
-                      decorations={item.decorations}
-                      className="h-full w-full drop-shadow-sm"
-                    />
-                  ) : (
-                    <span className="text-xl text-background/70 opacity-0 transition-opacity group-hover:opacity-100">+</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </section>
+        <VillageLandscape items={items} catalog={catalog} selection={sel} draft={draft} moving={!!moving} onSelect={clickTile} onCancelMove={() => setMoving(null)} />
 
         <aside className="paper h-fit p-5 lg:sticky lg:top-24">
           {!sel && <Intro empty={items.length === 0} />}

@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
 import { Route as AuthenticatedDorfRouteImport } from './routes/_authenticated/dorf'
 import { Route as AuthenticatedErfolgeRouteImport } from './routes/_authenticated/erfolge'
+import { Route as AuthenticatedFreundeRouteImport } from './routes/_authenticated/freunde'
 import { Route as AuthenticatedHeuteRouteImport } from './routes/_authenticated/heute'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as AuthenticatedHabitsHabitIdRouteImport } from './routes/_authenticated/habits.$habitId'
@@ -54,6 +55,11 @@ const AuthenticatedErfolgeRoute = AuthenticatedErfolgeRouteImport.update({
   path: '/erfolge',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFreundeRoute = AuthenticatedFreundeRouteImport.update({
+  id: '/freunde',
+  path: '/freunde',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHeuteRoute = AuthenticatedHeuteRouteImport.update({
   id: '/heute',
   path: '/heute',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/coach': typeof AuthenticatedCoachRoute
   '/dorf': typeof AuthenticatedDorfRoute
   '/erfolge': typeof AuthenticatedErfolgeRoute
+  '/freunde': typeof AuthenticatedFreundeRoute
   '/heute': typeof AuthenticatedHeuteRoute
   '/api/coach': typeof ApiCoachRoute
   '/habits/$habitId': typeof AuthenticatedHabitsHabitIdRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/coach': typeof AuthenticatedCoachRoute
   '/dorf': typeof AuthenticatedDorfRoute
   '/erfolge': typeof AuthenticatedErfolgeRoute
+  '/freunde': typeof AuthenticatedFreundeRoute
   '/heute': typeof AuthenticatedHeuteRoute
   '/api/coach': typeof ApiCoachRoute
   '/habits/$habitId': typeof AuthenticatedHabitsHabitIdRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/dorf': typeof AuthenticatedDorfRoute
   '/_authenticated/erfolge': typeof AuthenticatedErfolgeRoute
+  '/_authenticated/freunde': typeof AuthenticatedFreundeRoute
   '/_authenticated/heute': typeof AuthenticatedHeuteRoute
   '/api/coach': typeof ApiCoachRoute
   '/_authenticated/habits/$habitId': typeof AuthenticatedHabitsHabitIdRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/dorf'
     | '/erfolge'
+    | '/freunde'
     | '/heute'
     | '/api/coach'
     | '/habits/$habitId'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/dorf'
     | '/erfolge'
+    | '/freunde'
     | '/heute'
     | '/api/coach'
     | '/habits/$habitId'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/_authenticated/coach'
     | '/_authenticated/dorf'
     | '/_authenticated/erfolge'
+    | '/_authenticated/freunde'
     | '/_authenticated/heute'
     | '/api/coach'
     | '/_authenticated/habits/$habitId'
@@ -202,6 +214,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedErfolgeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/freunde': {
+      id: '/_authenticated/freunde'
+      path: '/freunde'
+      fullPath: '/freunde'
+      preLoaderRoute: typeof AuthenticatedFreundeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/heute': {
       id: '/_authenticated/heute'
       path: '/heute'
@@ -230,6 +249,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCoachRoute: typeof AuthenticatedCoachRoute
   AuthenticatedDorfRoute: typeof AuthenticatedDorfRoute
   AuthenticatedErfolgeRoute: typeof AuthenticatedErfolgeRoute
+  AuthenticatedFreundeRoute: typeof AuthenticatedFreundeRoute
   AuthenticatedHeuteRoute: typeof AuthenticatedHeuteRoute
   AuthenticatedHabitsHabitIdRoute: typeof AuthenticatedHabitsHabitIdRoute
 }
@@ -238,6 +258,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCoachRoute: AuthenticatedCoachRoute,
   AuthenticatedDorfRoute: AuthenticatedDorfRoute,
   AuthenticatedErfolgeRoute: AuthenticatedErfolgeRoute,
+  AuthenticatedFreundeRoute: AuthenticatedFreundeRoute,
   AuthenticatedHeuteRoute: AuthenticatedHeuteRoute,
   AuthenticatedHabitsHabitIdRoute: AuthenticatedHabitsHabitIdRoute,
 }

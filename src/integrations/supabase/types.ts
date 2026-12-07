@@ -94,6 +94,46 @@ export type Database = {
           },
         ]
       }
+      friendships: {
+        Row: {
+          created_at: string
+          id: string
+          recipient: string
+          requester: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          recipient: string
+          requester: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          recipient?: string
+          requester?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "friendships_recipient_fkey"
+            columns: ["recipient"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "friendships_requester_fkey"
+            columns: ["requester"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       habit_entries: {
         Row: {
           created_at: string
@@ -181,6 +221,28 @@ export type Database = {
           target?: number
           unit?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          global_visible: boolean
+          nickname: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          global_visible?: boolean
+          nickname: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          global_visible?: boolean
+          nickname?: string
           user_id?: string
         }
         Relationships: []
@@ -303,6 +365,26 @@ export type Database = {
     Functions: {
       coin_balance: { Args: Record<PropertyKey, never>; Returns: number }
       coin_value: { Args: { _key: string }; Returns: number }
+      friend_remove: { Args: { _id: string }; Returns: undefined }
+      friend_request: { Args: { _recipient: string }; Returns: undefined }
+      friend_respond: {
+        Args: { _accept: boolean; _id: string }
+        Returns: undefined
+      }
+      player_xp_internal: {
+        Args: { _timezone: string; _today: string; _uid: string }
+        Returns: number
+      }
+      social_leaderboard: {
+        Args: { _offset?: number; _scope?: string; _timezone?: string }
+        Returns: {
+          nickname: string
+          place: number
+          total_count: number
+          user_id: string
+          xp: number
+        }[]
+      }
       village_buy: {
         Args: { _design?: Json; _kind: string; _x: number; _y: number }
         Returns: string
