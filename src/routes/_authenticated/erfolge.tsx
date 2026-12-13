@@ -21,6 +21,8 @@ export const Route = createFileRoute("/_authenticated/erfolge")({
       { name: "description", content: "Dein Level, deine Titel und alle Abzeichen, die du freigeschaltet hast." },
       { property: "og:title", content: "Erfolge & Level – DailyHuss" },
       { property: "og:description", content: "Dein Level, deine Titel und alle Abzeichen, die du freigeschaltet hast." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) =>

@@ -44,6 +44,8 @@ export const Route = createFileRoute("/_authenticated/dorf")({
       { name: "description", content: "Bau dir mit deinen Talern ein eigenes Dorf, gestalte Häuser und dekoriere sie." },
       { property: "og:title", content: "Dein Dorf – DailyHuss" },
       { property: "og:description", content: "Bau dir mit deinen Talern ein eigenes Dorf, gestalte Häuser und dekoriere sie." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) =>

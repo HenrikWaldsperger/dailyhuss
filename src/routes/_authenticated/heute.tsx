@@ -18,6 +18,8 @@ export const Route = createFileRoute("/_authenticated/heute")({
       { name: "description", content: "Deine Gewohnheiten und Ziele für heute auf einen Blick." },
       { property: "og:title", content: "Heute – DailyHuss" },
       { property: "og:description", content: "Deine Gewohnheiten und Ziele für heute auf einen Blick." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) =>

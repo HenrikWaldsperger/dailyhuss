@@ -17,6 +17,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Melde dich an, um deine Gewohnheiten und Ziele zu tracken." },
       { property: "og:title", content: "Anmelden – DailyHuss" },
       { property: "og:description", content: "Melde dich an, um deine Gewohnheiten und Ziele zu tracken." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,

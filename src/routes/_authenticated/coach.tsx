@@ -45,6 +45,8 @@ export const Route = createFileRoute("/_authenticated/coach")({
       { name: "description", content: "Frag deinen Coach nach Übungen, Workouts und Tipps für deine Gewohnheiten." },
       { property: "og:title", content: "Coach – DailyHuss" },
       { property: "og:description", content: "Frag deinen Coach nach Übungen, Workouts und Tipps für deine Gewohnheiten." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(coachMessagesQueryOptions),

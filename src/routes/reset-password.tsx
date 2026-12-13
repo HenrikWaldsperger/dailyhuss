@@ -13,6 +13,8 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: "Lege ein neues Passwort für dein DailyHuss-Konto fest." },
       { property: "og:title", content: "Neues Passwort – DailyHuss" },
       { property: "og:description", content: "Lege ein neues Passwort für dein DailyHuss-Konto fest." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ResetPasswordPage,

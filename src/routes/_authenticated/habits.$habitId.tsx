@@ -42,6 +42,8 @@ export const Route = createFileRoute("/_authenticated/habits/$habitId")({
       { name: "description", content: "Verlauf, Serien und Statistiken deiner Gewohnheit." },
       { property: "og:title", content: "Verlauf – DailyHuss" },
       { property: "og:description", content: "Verlauf, Serien und Statistiken deiner Gewohnheit." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: async ({ context, params }) => {
