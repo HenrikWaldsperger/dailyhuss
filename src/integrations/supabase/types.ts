@@ -365,6 +365,13 @@ export type Database = {
     Functions: {
       coin_balance: { Args: Record<PropertyKey, never>; Returns: number }
       coin_value: { Args: { _key: string }; Returns: number }
+      friend_player_names: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          nickname: string
+          user_id: string
+        }[]
+      }
       friend_remove: { Args: { _id: string }; Returns: undefined }
       friend_request: { Args: { _recipient: string }; Returns: undefined }
       friend_respond: {
@@ -374,6 +381,13 @@ export type Database = {
       player_xp_internal: {
         Args: { _timezone: string; _today: string; _uid: string }
         Returns: number
+      }
+      search_player_names: {
+        Args: { _term: string }
+        Returns: {
+          nickname: string
+          user_id: string
+        }[]
       }
       social_leaderboard: {
         Args: { _offset?: number; _scope?: string; _timezone?: string }

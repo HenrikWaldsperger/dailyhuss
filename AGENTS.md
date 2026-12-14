@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 
 - Render village placement through VillageLandscape using the existing persisted grid coordinates; the continuous illustrated terrain is presentation only. Why: existing purchases and village layouts stay intact while removing visible tile boxes.
-- Social profiles expose only nicknames and ranking consent; friendships are participant-readable and changed only via checked RPCs. Leaderboards derive XP from active habit data inside restricted SQL functions, mirroring levels.ts, and return aggregates only. Why: neither private habits nor client-editable scores are shared.
+- Full social profiles are owner-readable only; limited authenticated search and participant-scoped friend-name RPCs expose only user IDs and nicknames. Friendships are participant-readable and changed only via checked RPCs; leaderboards derive XP inside restricted SQL functions mirroring levels.ts and return aggregates only. Why: private profile settings, habits and client-editable scores are not shared.
 
 - Habit data (habits, habit_entries) is read and written from the browser with the generated Supabase client under RLS, cached via React Query keys `["habits"]` and `["entries"]`; signed-in pages live under `src/routes/_authenticated/` (client-only). Why: personal data only, no server-side secrets needed.
 - Streak, goal-met and long-term pacing rules live as pure functions in `src/lib/habits.ts` with tests in `src/lib/habits.test.ts`. Why: keeps the rules testable and shared by all screens.

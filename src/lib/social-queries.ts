@@ -17,8 +17,7 @@ export const friendsOptions = (userId: string) => queryOptions({
     const { data, error } = await supabase.from("friendships").select("id, requester, recipient, status").order("created_at", { ascending: false });
     if (error) throw error;
     if (!data?.length) return [];
-    const ids = data.map((f) => f.requester === userId ? f.recipient : f.requester);
-    const { data: names, error: namesError } = await supabase.from("profiles").select("user_id, nickname").in("user_id", ids);
+    const { data: names, error: namesError } = await supabase.rpc("friend_player_names");
     if (namesError) throw namesError;
     return data.map((f) => ({ ...f, nickname: names?.find((p) => p.user_id === (f.requester === userId ? f.recipient : f.requester))?.nickname ?? "Spieler" }));
   },
@@ -37,8 +36,7 @@ export const leaderboardOptions = (scope: "friends" | "global", offset = 0) => q
 export const searchPlayersOptions = (term: string, userId: string) => queryOptions({
   queryKey: ["social", "search", term, userId],
   queryFn: async () => {
-    const escaped = term.replace(/[\\%_]/g, "\\$&");
-    const { data, error } = await supabase.from("profiles").select("user_id, nickname").ilike("nickname", `%${escaped}%`).neq("user_id", userId).order("nickname").limit(20);
+    const { data, error } = await supabase.rpc("search_player_names", { _term: term });
     if (error) throw error;
     return data ?? [];
   },
