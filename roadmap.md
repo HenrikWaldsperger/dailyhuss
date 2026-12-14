@@ -1,9 +1,9 @@
 # Roadmap
 
-- [ ] Dorf als zusammenhängende Landschaft statt Kästchen gestalten und Bauen/Verschieben prüfen
-- [ ] Spielernamen, Freundschaftsanfragen und Freunde verwalten
-- [ ] Freunde- und freiwillige globale XP-Rangliste mit privaten Gewohnheitsdaten
-- [ ] Regeln testen und angemeldete Abläufe auf Desktop und Handy prüfen
+- [x] Dorf als zusammenhängende Landschaft statt Kästchen gestalten und Bauen/Verschieben prüfen
+- [x] Spielernamen, Freundschaftsanfragen und Freunde verwalten
+- [x] Freunde- und freiwillige globale XP-Rangliste mit privaten Gewohnheitsdaten
+- [x] Regeln testen und angemeldete Abläufe auf Desktop und Handy prüfen
 
 - [x] Levelsystem: XP aus erfüllten Tagen/Zielen, Level mit Titeln, Abzeichen als Belohnung, Feier bei neuem Level/Abzeichen
 - [x] Feste Coach-Tipps & Übungen pro Gewohnheit (ohne KI)
